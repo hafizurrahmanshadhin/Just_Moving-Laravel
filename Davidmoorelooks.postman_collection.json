@@ -1,0 +1,2652 @@
+{
+	"info": {
+		"_postman_id": "8026ea5a-b42e-4585-8766-de7697e4ccfe",
+		"name": "Davidmoorelooks",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32086283",
+		"_collection_link": "https://shadhinworkspace.postman.co/workspace/5d6dd5b8-bbf0-40c3-b299-6664fef2169a/collection/32086283-8026ea5a-b42e-4585-8766-de7697e4ccfe?action=share&source=collection_link&creator=32086283"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "user_register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"if (jsonData && jsonData.token) {\r",
+									"    pm.globals.set('token', jsonData.token);\r",
+									"    console.log('Token set globally: ' + jsonData.token);\r",
+									"} else {\r",
+									"    console.error('Token not found in the response');\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const names = [\"John\", \"Jane\", \"Michael\", \"Emily\", \"David\", \"Sarah\", \"Robert\", \"Jessica\", \"Daniel\", \"Laura\"];\r",
+									"const name = names[Math.floor(Math.random() * names.length)];\r",
+									"\r",
+									"const domains = [\"example.com\", \"test.com\", \"email.com\", \"demo.com\", \"gmail.com\", \"yahoo.com\", \"hotmail.com\", \"outlook.com\"];\r",
+									"const randomNumber = Math.floor(Math.random() * 1000);\r",
+									"const randomDomain = domains[Math.floor(Math.random() * domains.length)];\r",
+									"const email = `${name.toLowerCase()}${randomNumber}@${randomDomain}`;\r",
+									"\r",
+									"// Create a random user name (combining first and last name or just the first name)\r",
+									"const userNames = [`${name.toLowerCase()}${randomNumber}`, `${name.toLowerCase()}_user${randomNumber}`];\r",
+									"const user_name = userNames[Math.floor(Math.random() * userNames.length)];\r",
+									"\r",
+									"// Create a random address (for example purposes, using fake data)\r",
+									"const streetNames = [\"Main St\", \"Highland Ave\", \"Maple Dr\", \"Oak Ln\", \"Pine St\"];\r",
+									"const street = streetNames[Math.floor(Math.random() * streetNames.length)];\r",
+									"const city = [\"New York\", \"Los Angeles\", \"Chicago\", \"Houston\", \"Phoenix\"];\r",
+									"const city_name = city[Math.floor(Math.random() * city.length)];\r",
+									"const zipCode = Math.floor(Math.random() * 90000) + 10000; // Random 5-digit zip code\r",
+									"const address = `${Math.floor(Math.random() * 999) + 1} ${street}, ${city_name}, ${zipCode}`;\r",
+									"\r",
+									"pm.globals.set(\"name\", name);\r",
+									"pm.globals.set(\"email\", email);\r",
+									"pm.globals.set(\"user_name\", user_name);\r",
+									"pm.globals.set(\"address\", address);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "{{name}}",
+									"type": "text"
+								},
+								{
+									"key": "user_name",
+									"value": "{{user_name}}",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "{{address}}",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "{{email}}",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "12345678",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "12345678",
+									"type": "text"
+								},
+								{
+									"key": "role",
+									"value": "user",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "agent_register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"if (jsonData && jsonData.token) {\r",
+									"    pm.globals.set('token', jsonData.token);\r",
+									"    console.log('Token set globally: ' + jsonData.token);\r",
+									"} else {\r",
+									"    console.error('Token not found in the response');\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const names = [\"John\", \"Jane\", \"Michael\", \"Emily\", \"David\", \"Sarah\", \"Robert\", \"Jessica\", \"Daniel\", \"Laura\"];\r",
+									"const name = names[Math.floor(Math.random() * names.length)];\r",
+									"\r",
+									"const domains = [\"example.com\", \"test.com\", \"email.com\", \"demo.com\", \"gmail.com\", \"yahoo.com\", \"hotmail.com\", \"outlook.com\"];\r",
+									"const randomNumber = Math.floor(Math.random() * 1000);\r",
+									"const randomDomain = domains[Math.floor(Math.random() * domains.length)];\r",
+									"const email = `${name.toLowerCase()}${randomNumber}@${randomDomain}`;\r",
+									"\r",
+									"// Create a random user name (combining first and last name or just the first name)\r",
+									"const userNames = [`${name.toLowerCase()}${randomNumber}`, `${name.toLowerCase()}_user${randomNumber}`];\r",
+									"const user_name = userNames[Math.floor(Math.random() * userNames.length)];\r",
+									"\r",
+									"// Create a random address (for example purposes, using fake data)\r",
+									"const streetNames = [\"Main St\", \"Highland Ave\", \"Maple Dr\", \"Oak Ln\", \"Pine St\"];\r",
+									"const street = streetNames[Math.floor(Math.random() * streetNames.length)];\r",
+									"const city = [\"New York\", \"Los Angeles\", \"Chicago\", \"Houston\", \"Phoenix\"];\r",
+									"const city_name = city[Math.floor(Math.random() * city.length)];\r",
+									"const zipCode = Math.floor(Math.random() * 90000) + 10000; // Random 5-digit zip code\r",
+									"const address = `${Math.floor(Math.random() * 999) + 1} ${street}, ${city_name}, ${zipCode}`;\r",
+									"const badge_number = Math.floor(Math.random() * 90000) + 10000;\r",
+									"\r",
+									"// Generate years of experience (between 1 and 10)\r",
+									"const years_of_experience = Math.floor(Math.random() * 10) + 1;\r",
+									"\r",
+									"pm.globals.set(\"name\", name);\r",
+									"pm.globals.set(\"email\", email);\r",
+									"pm.globals.set(\"user_name\", user_name);\r",
+									"pm.globals.set(\"address\", address);\r",
+									"pm.globals.set(\"zipCode\", zipCode);\r",
+									"pm.globals.set(\"badge_number\", badge_number);\r",
+									"pm.globals.set(\"years_of_experience\", years_of_experience);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "avatar",
+									"type": "file",
+									"src": "/C:/Users/HP/Pictures/Screenshots/Screenshot (1).png"
+								},
+								{
+									"key": "name",
+									"value": "{{name}}",
+									"type": "text"
+								},
+								{
+									"key": "user_name",
+									"value": "{{user_name}}",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "{{email}}",
+									"type": "text"
+								},
+								{
+									"key": "badge_number",
+									"value": "{{badge_number}}",
+									"type": "text"
+								},
+								{
+									"key": "years_of_experience",
+									"value": "{{years_of_experience}}",
+									"type": "text"
+								},
+								{
+									"key": "agency_id",
+									"value": "1",
+									"description": "This is for select Agency in dropdown list, using id here data stored.",
+									"type": "text"
+								},
+								{
+									"key": "office_address",
+									"value": "{{address}}",
+									"type": "text"
+								},
+								{
+									"key": "post_code",
+									"value": "{{zipCode}}",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "12345678",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "12345678",
+									"type": "text"
+								},
+								{
+									"key": "role",
+									"value": "agent",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "bio_and_specialities",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bio\": \"this bio is about agent\",\r\n    \"specialities\": [1, 2, 3]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/specialities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"specialities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"",
+									"if (jsonData && jsonData.token) {",
+									"    pm.globals.set('token', jsonData.token);",
+									"    console.log('Token set globally: ' + jsonData.token);",
+									"} else {",
+									"    console.error('Token not found in the response');",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "user_name",
+									"value": "shadhin",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "agent@agent.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "wokigo9538@albarulo.com",
+									"description": "Khadimul Agent",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "user@user.com",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "netego2971@albarulo.com",
+									"description": "Khadimul User",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password",
+									"value": "12345678",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "admin@admin.com",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "send_otp",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "michael219@test.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/send-otp",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"send-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "verify-otp",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "michael219@test.com",
+									"type": "text"
+								},
+								{
+									"key": "otp",
+									"value": "3019",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/verify-otp",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"verify-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reset-password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "email",
+								"value": "shadhin666@gmail.com",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "shadhin666@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123456789",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "123456789",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/reset-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "ShowProfile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update_profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "avatar",
+									"type": "file",
+									"src": "/C:/Users/HP/Pictures/Screenshots/Screenshot (1).png"
+								},
+								{
+									"key": "name",
+									"value": "updateProfile",
+									"type": "text"
+								},
+								{
+									"key": "user_name",
+									"value": "updateProfile",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "updateProfile@updateProfile.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "phone_number",
+									"value": "01900112233",
+									"type": "text"
+								},
+								{
+									"key": "badge_number",
+									"value": "321",
+									"type": "text"
+								},
+								{
+									"key": "years_of_experience",
+									"value": "7",
+									"type": "text"
+								},
+								{
+									"key": "agency_id",
+									"value": "1",
+									"description": "This is for select Agency in dropdown list, using id here data stored.",
+									"type": "text"
+								},
+								{
+									"key": "office_address",
+									"value": "Rampura, Bonosree, Dhaka",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/profile/edit",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"edit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete_account",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/profile/delete",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Property",
+			"item": [
+				{
+					"name": "property_create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "documents[]",
+									"type": "file",
+									"src": [
+										"/D:/Project/lsebert/trader-support-main/assets/images/gallery (5).png",
+										"/D:/Project/lsebert/trader-support-main/assets/images/match-slider (3).png"
+									]
+								},
+								{
+									"key": "images[]",
+									"type": "file",
+									"src": [
+										"/D:/Project/lsebert/trader-support-main/assets/images/home-hero-banner.png",
+										"/D:/Project/lsebert/trader-support-main/assets/images/gallery (3).png"
+									]
+								},
+								{
+									"key": "property_name",
+									"value": "First Property",
+									"type": "text"
+								},
+								{
+									"key": "property_number",
+									"value": "A121",
+									"type": "text"
+								},
+								{
+									"key": "property_location",
+									"value": "Dhaka",
+									"type": "text"
+								},
+								{
+									"key": "property_type_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "18500.1",
+									"type": "text"
+								},
+								{
+									"key": "bedroom",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "bathroom",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "car_space",
+									"value": "Yes",
+									"type": "text"
+								},
+								{
+									"key": "property_size",
+									"value": "4582",
+									"type": "text"
+								},
+								{
+									"key": "construction_status",
+									"value": "Completed",
+									"type": "text"
+								},
+								{
+									"key": "sale_method",
+									"value": "For Letting",
+									"type": "text"
+								},
+								{
+									"key": "keywords",
+									"value": "first, property, dhaka",
+									"type": "text"
+								},
+								{
+									"key": "overview",
+									"value": "A nice property.",
+									"type": "text"
+								},
+								{
+									"key": "is_wild_card_property",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "amenities[]",
+									"value": "['CCTV', 'Closed Garage Parking']",
+									"type": "text"
+								},
+								{
+									"key": "garden_type_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "garden_size",
+									"value": "1300",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "property_edit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "documents[]",
+									"type": "file",
+									"src": "/C:/Users/HP/Downloads/Documents/api_sample.pdf"
+								},
+								{
+									"key": "images[]",
+									"type": "file",
+									"src": "/C:/Users/HP/Pictures/Screenshots/Screenshot (1).png"
+								},
+								{
+									"key": "property_name",
+									"value": "modified property",
+									"type": "text"
+								},
+								{
+									"key": "property_number",
+									"value": "A12",
+									"type": "text"
+								},
+								{
+									"key": "property_location",
+									"value": "Rampura, Dhaka",
+									"type": "text"
+								},
+								{
+									"key": "property_type_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "17270.99",
+									"type": "text"
+								},
+								{
+									"key": "bedroom",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "bathroom",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "car_space",
+									"value": "Yes",
+									"type": "text"
+								},
+								{
+									"key": "property_size",
+									"value": "587",
+									"type": "text"
+								},
+								{
+									"key": "construction_status",
+									"value": "Pending",
+									"type": "text"
+								},
+								{
+									"key": "sale_method",
+									"value": "For Sale",
+									"type": "text"
+								},
+								{
+									"key": "keywords",
+									"value": "dhaka, bangladesh",
+									"type": "text"
+								},
+								{
+									"key": "overview",
+									"value": "A nice updated property.",
+									"type": "text"
+								},
+								{
+									"key": "is_wild_card_property",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "amenities[]",
+									"value": "['SSS', 'HHH']",
+									"type": "text"
+								},
+								{
+									"key": "garden_type_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "garden_size",
+									"value": "1700",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/update/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"update",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "property_list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/property/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "sold-property-list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sold-property-list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sold-property-list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PropertiesWithOffers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/property-offer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property-offer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "properties-with-valuations",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/properties-with-valuations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"properties-with-valuations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "show_specfic_property",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/property/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mark_as_wild_card",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "This is the property id. Need to pass property ID to change is_wild_card status",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/toggle-wild-card",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"toggle-wild-card"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mark_as_sold",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "This is the property id. Need to pass property ID to change is_wild_card status",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/mark-as-sold",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"mark-as-sold"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mark_as_schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "This is the property id. Need to pass property ID to change is_wild_card status",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/mark-as-schedule",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"mark-as-schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "recommended-properties",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/recommended-properties/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"recommended-properties",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wishlist",
+			"item": [
+				{
+					"name": "add_wishlist",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "property_id",
+									"value": "1",
+									"description": "pass specfic property id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/wishlist/add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wishlist",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "view_wishlist",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/wishlist/view",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wishlist",
+								"view"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Offer",
+			"item": [
+				{
+					"name": "submit-offers-from-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "about_me",
+									"value": "I am very interested in this property because...",
+									"type": "text"
+								},
+								{
+									"key": "conditions",
+									"value": "I would like to close the deal within 30 days...",
+									"type": "text"
+								},
+								{
+									"key": "offer_amount",
+									"value": "150000.00",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/properties/2/offer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"properties",
+								"2",
+								"offer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "edit-offers-from-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "about_me",
+									"value": "I am still very interested in this property.",
+									"type": "text"
+								},
+								{
+									"key": "conditions",
+									"value": "I would like to close the deal within 45 days.",
+									"type": "text"
+								},
+								{
+									"key": "offer_amount",
+									"value": "160000",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/edit/1/offer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"edit",
+								"1",
+								"offer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "my-offers-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/my-offers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"my-offers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "offer-list-agent",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/properties/1/offers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"properties",
+								"1",
+								"offers"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Valuation",
+			"item": [
+				{
+					"name": "request-valuation-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "valuation",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "valuation@valuation.com",
+									"type": "text"
+								},
+								{
+									"key": "phone_number",
+									"value": "01911223344",
+									"type": "text"
+								},
+								{
+									"key": "post_code",
+									"value": "1207",
+									"type": "text"
+								},
+								{
+									"key": "price_from",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "price_to",
+									"value": "10",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "This is a demo description...",
+									"type": "text"
+								},
+								{
+									"key": "date",
+									"value": "2024-08-17",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/valuation/create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"valuation",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "request-valuation-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/valuation/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"valuation",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "show-specfic-valuation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/valuation/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"valuation",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Schedule",
+			"item": [
+				{
+					"name": "book-schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "recipient_id",
+									"value": "6",
+									"type": "text"
+								},
+								{
+									"key": "property_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "schedule_date",
+									"value": "2024-10-11",
+									"type": "text"
+								},
+								{
+									"key": "schedule_time",
+									"value": "11:00",
+									"type": "text"
+								},
+								{
+									"key": "short_details",
+									"value": "Client meeting to discuss the property.",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/book-schedule",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"book-schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "schedule-list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "date",
+									"value": "2024-09-10",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/schedule/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"schedule",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "show-specific-schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/schedule/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"schedule",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Search_&_Filter",
+			"item": [
+				{
+					"name": "search",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}/api/search-property?search=Luxury Apartment",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"search-property"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "Luxury Apartment"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "filter_property",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"saleMethod\": \"\",\r\n  \"location\": \"\",\r\n  \"price_from\": \"\",\r\n  \"price_to\": \"\",\r\n  \"bedrooms\": \"\",\r\n  \"bathrooms\": \"\",\r\n  \"property_size_from\": \"\",\r\n  \"property_size_to\": \"\",\r\n  \"garden_type_id\": [1, 2],\r\n  \"garden_size_from\": \"\",\r\n  \"garden_size_to\": \"\",\r\n  \"amenities\": [\"CCTV\", \"Fitness Club\"]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/property/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property",
+								"filter"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fetch_Data",
+			"item": [
+				{
+					"name": "specialities",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/specialities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"specialities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "agencies",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/agencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"agencies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list_property",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/list/property",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"list",
+								"property"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "property_types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/property-list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"property-list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "garden_types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/garden-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"garden-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "amenities",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/amenities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"amenities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-stats",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notifications_&_Firebase",
+			"item": [
+				{
+					"name": "notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/notifications",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"notifications"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "read_notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "notification_id",
+									"value": "3b24f47b-c55a-4685-90e5-04008db0b5fc",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/notifications/read",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"notifications",
+								"read"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add_firebase_token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "token",
+									"value": "f45IL3nHQXmgLYvq2iriKb:APA91bHoAWvAwyf671S6Fwpf5-2cL2TjTuA1pOD9JZseiE2IqCP9OnPDyg2Wf6h_W1AZYJkurh6JggpWArFBiCrcuRaCWyU_0nKzCBpfjFteHJpk3PDogGSEUmLzqozZzvcwFTRrChpw",
+									"type": "text"
+								},
+								{
+									"key": "device_id",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/firebase/token/add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"firebase",
+								"token",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get_firebase_token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "device_id",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/firebase/token/get",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"firebase",
+								"token",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete_firebase_token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "device_id",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/firebase/token/delete",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"firebase",
+								"token",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Message",
+			"item": [
+				{
+					"name": "send_message",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "message",
+									"value": "Hello! I am from user...",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/messages/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"messages",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "receive_message",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/messages/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"messages",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUsersWithLastMessage",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users-with-last-message",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users-with-last-message"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "base_url",
+			"value": "https://davidmoorlooks.softvencefsd.xyz",
+			"type": "string",
+			"disabled": true
+		}
+	]
+}

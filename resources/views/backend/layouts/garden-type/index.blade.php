@@ -1,0 +1,331 @@
+@extends('backend.app')
+
+@section('title', 'Garden Type')
+
+@section('content')
+    {{-- PAGE-HEADER --}}
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Garden Type</h1>
+        </div>
+        <div class="ms-auto pageheader-btn">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Settings</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Garden Type List</li>
+            </ol>
+        </div>
+    </div>
+    {{-- PAGE-HEADER --}}
+
+    <div class="row row-sm">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header border-bottom"
+                    style="margin-bottom: 0; display: flex; justify-content: space-between;">
+                    <h3 class="card-title">Garden Type List</h3>
+                    <a class="btn btn-primary" data-bs-target="#createModal" data-bs-toggle="modal"
+                        href="javascript:void(0)" onclick="showCreateModal()">Add New</a>
+                </div>
+
+                {{-- CREATE MODAL --}}
+                <div class="modal fade" id="createModal">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label class="form-label text-muted">Name:</label>
+                                    <div class="input-group">
+                                        <input type="text" id="createGardenTypeName" class="form-control"
+                                            placeholder="Enter Garden Type">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-primary" onclick="storeGardenType()">Save</button>
+                                <button class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- EDIT MODAL --}}
+                <div class="modal fade" id="editModal">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label class="form-label text-muted">Name:</label>
+                                    <div class="input-group">
+                                        <input type="text" id="editGardenTypeName" class="form-control"
+                                            placeholder="Enter Garden Type">
+                                        <input type="hidden" id="editGardenTypeId">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-primary" onclick="updateGardenType()">Save</button>
+                                <button class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-nowrap border-bottom w-100" id="datatable">
+                            <thead>
+                                <tr>
+                                    <th class="wd-15p border-bottom-0">#</th>
+                                    <th class="wd-15p border-bottom-0">Name</th>
+                                    <th class="wd-20p border-bottom-0">Status</th>
+                                    <th class="wd-15p border-bottom-0">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{-- dynamic data --}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                }
+            });
+
+            if (!$.fn.DataTable.isDataTable('#datatable')) {
+                $('#datatable').DataTable({
+                    order: [],
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
+                    processing: true,
+                    responsive: true,
+                    serverSide: true,
+
+                    language: {
+                        processing: `<div class="text-center">
+                            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                            </div>`
+                    },
+
+                    scroller: {
+                        loadingIndicator: false
+                    },
+                    pagingType: "full_numbers",
+                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
+                    ajax: {
+                        url: "{{ route('garden-type.index') }}",
+                        type: "GET",
+                    },
+
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'name',
+                            name: 'name',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'status',
+                            name: 'status',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+
+                dTable.buttons().container().appendTo('#file_exports');
+                new DataTable('#example', {
+                    responsive: true
+                });
+            }
+        });
+
+        // storing data
+        function showCreateModal() {
+            $('#createGardenTypeName').val('');
+            $('#createModal').modal('show');
+        }
+
+        function storeGardenType() {
+            let gardenName = $('#createGardenTypeName').val();
+
+            if (gardenName.trim() === '') {
+                toastr.error('Please enter a Garden type name.');
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('garden-type.store') }}",
+                type: "POST",
+                data: {
+                    name: gardenName
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#createModal').modal('hide');
+                        $('#datatable').DataTable().ajax.reload();
+                        toastr.success(response.message);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('An error occurred while storing the data.');
+                }
+            });
+        }
+
+        //Edit data
+        function editGardenType(id) {
+            $.ajax({
+                url: '{{ route('garden-type.edit', ':id') }}'.replace(':id', id),
+                type: 'GET',
+                success: function(response) {
+                    if (response.success) {
+                        $('#editGardenTypeName').val(response.data.name);
+                        $('#editGardenTypeId').val(response.data.id);
+                        $('#editModal').modal('show');
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('An error occurred while fetching the data.');
+                }
+            });
+        }
+
+        // update data
+        function updateGardenType() {
+            let gardenId = $('#editGardenTypeId').val();
+            let gardenName = $('#editGardenTypeName').val();
+
+            if (gardenName.trim() === '') {
+                toastr.error('Please enter a Garden type name.');
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('garden-type.update', ':id') }}".replace(':id', gardenId),
+                type: "PUT",
+                data: {
+                    name: gardenName
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#editModal').modal('hide');
+                        $('#datatable').DataTable().ajax.reload();
+                        toastr.success(response.message);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('An error occurred while updating the data.');
+                }
+            });
+        }
+
+        // Status Change Confirm Alert
+        function showStatusChangeAlert(id) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You want to update the status?',
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    statusChange(id);
+                }
+            });
+        }
+
+        // Status Change
+        function statusChange(id) {
+            let url = '{{ route('garden-type.status', ':id') }}';
+            $.ajax({
+                type: "GET",
+                url: url.replace(':id', id),
+                success: function(resp) {
+                    console.log(resp);
+                    // Reloade DataTable
+                    $('#datatable').DataTable().ajax.reload();
+                    if (resp.success === true) {
+                        // show toast message
+                        toastr.success(resp.message);
+                    } else if (resp.errors) {
+                        toastr.error(resp.errors[0]);
+                    } else {
+                        toastr.error(resp.message);
+                    }
+                },
+                error: function(error) {
+                    // location.reload();
+                }
+            });
+        }
+
+        // Delete Confirmation Alert
+        function showDeleteConfirm(id) {
+            Swal.fire({
+                title: 'Are you sure you want to delete this record?',
+                text: 'If you delete this, it will be gone forever.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deleteGardenType(id);
+                }
+            });
+        }
+
+        // Delete Data
+        function deleteGardenType(id) {
+            $.ajax({
+                url: '{{ route('garden-type.destroy', ':id') }}'.replace(':id', id),
+                type: 'DELETE',
+                success: function(response) {
+                    if (response.success) {
+                        $('#datatable').DataTable().ajax.reload();
+                        toastr.success(response.message);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('An error occurred while deleting the data.');
+                }
+            });
+        }
+    </script>
+@endpush
