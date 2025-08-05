@@ -12,4 +12,4 @@ npm install laravel-vite-plugin@latest
 
 ## [Postman Collection](https://documenter.getpostman.com/view/32086283/2sAYX3s4XE)
 
-## [Live Link Our Server](https://davidmoorlooks.softvencefsd.xyz)
+## [Live Link](https://davidmoorlooks.softvencefsd.xyz)
